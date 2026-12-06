@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design token: Mindly Design System (DESIGN.md) */
+:root {
+  --color-primary: #438bef;
+  --color-primary-pressed: #246fd5;
+  --color-black: #000203;
+  --color-blue-light: #dcebff;
+  --color-blue-tint: #eef5ff;
+  --color-text: #111318;
+  --color-border: #e9eef3;
+  --color-input-border: #e1e5ea;
+  --color-placeholder: #8a929d;
+
+  /* Tinggi kontrol standar 52px, radius = tinggi / 2 (pill). */
+  --control-height: 52px;
+  --control-radius: calc(var(--control-height) / 2);
+  --control-height-compact: 44px;
+  --control-radius-compact: calc(var(--control-height-compact) / 2);
+
+  --glass-white: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(30, 65, 105, 0.12);
+  --glass-shadow: 0 4px 16px rgba(30, 65, 105, 0.07);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-kertas font-sans text-tinta antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold;
+  }
+  :focus-visible {
+    outline: 3px solid rgba(67, 139, 239, 0.55);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ---------- Tombol ---------- */
+  .btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--control-height);
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: var(--control-radius);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  /* Kompak: tinggi 44px, radius 22px. */
+  .btn-sm {
+    min-height: var(--control-height-compact);
+    padding: 0 16px;
+    border-radius: var(--control-radius-compact);
+    font-size: 13px;
+  }
+  .btn-primary {
+    color: #fff;
+    background: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(67, 139, 239, 0.18);
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:active:not(:disabled) {
+    background: var(--color-primary-pressed);
+  }
+  /* Sekunder = Liquid Glass tipis */
+  .btn-secondary {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .btn-secondary {
+      background: var(--glass-white);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+    }
+  }
+  .btn-secondary:hover:not(:disabled),
+  .btn-secondary:active:not(:disabled) {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .btn-outlined {
+    color: var(--color-primary);
+    background: rgba(255, 255, 255, 0.42);
+    border-color: rgba(67, 139, 239, 0.35);
+  }
+  .btn-dark {
+    color: #fff;
+    background: var(--color-black);
+  }
+  .btn-ghost {
+    color: var(--color-primary);
+    background: transparent;
+  }
+  .btn-danger {
+    color: #fff;
+    background: #c23b3b;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: #a52f2f;
+  }
+  /* Tombol ikon: lingkaran 44 x 44 */
+  .btn-icon {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  /* ---------- Input: satu radius untuk semua ---------- */
+  .field {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--control-height);
+    padding: 0 18px;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--control-radius);
+    outline: none;
+    background: #fff;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 400;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .field::placeholder {
+    color: var(--color-placeholder);
+  }
+  .field:focus,
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(67, 139, 239, 0.12);
+  }
+  .field:disabled {
+    background: #f2f6f9;
+    color: #a0a7b0;
+  }
+
+  /* ---------- Kartu: padding wajib ---------- */
+  .card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px;
+    border: 1px solid rgba(17, 19, 24, 0.035);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(30, 65, 105, 0.045);
+    overflow: hidden;
+  }
+
+  /* ---------- Chip / lencana ---------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* ---------- Permukaan kaca (navigasi, kontrol mengambang) ---------- */
+  .glass-surface {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(30, 65, 105, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Cetak label QR: hanya lembar label yang tampil. */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  body {
+    background: #fff;
+  }
+}
